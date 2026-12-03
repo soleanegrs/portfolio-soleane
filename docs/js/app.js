@@ -588,6 +588,7 @@ class Component extends DCLogic {
     const s = this.state || {};
     const P = {
  ski: { title: 'NERV', tag: 'objet · sport', color: '#3472F6', makeT: 'prototype carton', resT: 'maquettes finales',
+   year: '2026', kind: 'projet d’école · étude personnelle', dur: '4 mois', team: 'solo',
    pitch: 'NERV : une poignée de bâton de slalom qui accompagne l’athlète de l’entraînement jusqu’au portillon de départ',
    ctx: 'J’ai suivi des athlètes de ski alpin à l’entraînement et en course, et j’ai interrogé 11 skieurs de compétition, âgés de 13 à 22 ans, du niveau U16 au niveau FIS.',
    intent: 'Aider l’athlète à skier en course aussi bien qu’à l’entraînement : respirer, toucher et mémoriser le tracé pour garder ses repères au départ, sans rien changer à ses habitudes.',
