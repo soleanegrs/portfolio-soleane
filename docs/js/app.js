@@ -20,7 +20,7 @@
 
 
 /* Ton adresse email : le bouton « email » ouvre un nouveau message adressé ici */
-const MY_EMAIL = 'soleanegros@gmail.com';
+const MY_EMAIL = 'soleanegros.contact@gmail.com';
 
 /* page affichée : 'accueil' (couverture + projets), 'curiosites' ou 'apropos' (attribut data-page du <body>) */
 const PAGE = document.body.dataset.page || 'accueil';

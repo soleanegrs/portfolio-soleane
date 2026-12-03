@@ -145,7 +145,7 @@ const resetGame = () => {
   gav.classList.remove('dance'); say('psst… tire la manette !', 'normal');
 };
 const toast = (t) => { const e = root.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 3200); };
-// le bouton « mon CV » du ticket d'or ouvre le CV (cv/CV-Soleane-Gros.pdf) dans un nouvel onglet
+// le bouton « mon CV » du ticket d'or ouvre le CV (cv/Sol%C3%A9ane%20Gros%20CV.pdf) dans un nouvel onglet
 root.getElementById('mail').onclick = (e) => { e.preventDefault(); if (window.__openLetter) window.__openLetter(); };
 // la croix ne fait pas disparaître le ticket : il se range en petit à droite de la machine, et un clic dessus le rouvre
 const gold = root.getElementById('gold');
