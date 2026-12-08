@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    Version téléphone (mobile.html) — dessinée pour 430 px de large
    (js/app.js met la page à l'échelle de la largeur de l'écran).
    Ce fichier n'est chargé QUE par mobile.html : le site ordinateur ne change pas.
@@ -208,6 +208,8 @@ body[data-page=mobile] .mcard .hcard .hov>span:first-child{box-sizing:border-box
 body[data-page=mobile] .psheet .gmoods{grid-template-columns:minmax(0,1fr)}
 body[data-page=mobile] .psheet .gmood.gmoodC{grid-column:auto;width:auto;justify-self:stretch}
 body[data-page=mobile] .psheet .gpile{padding:0 0 4px}
+body[data-page=mobile] .psheet .gdessrow{grid-template-columns:minmax(0,1fr);gap:26px}
+body[data-page=mobile] .psheet .gdessrow>.gpile{padding:0 0 4px}
 body[data-page=mobile] .psheet .gpile .gmood[data-p="1"]{transform:translate(14px,-12px) rotate(3.5deg) scale(.95)}
 body[data-page=mobile] .psheet .gpile .gmood[data-p="2"]{transform:translate(-14px,-18px) rotate(-4deg) scale(.92)}
 body[data-page=mobile] .psheet .gpb{top:auto;bottom:-14px;width:48px;height:48px;font-size:26px}
@@ -241,3 +243,13 @@ body[data-page=mobile] .pop>.bkL:not(:has(h3,.btoc)){display:none}
 body[data-page=mobile] .pop>.bkL:not(:has(h3,.btoc))+.bkR>div{border-radius:10px !important}
 body[data-page=mobile] .bgclose:has(.bkpage){background:rgba(28,27,26,.72) !important}
 body[data-page=mobile] .psheet .gpb.tarr{width:56px;height:56px;top:auto;bottom:-18px}
+
+/* ---- telephone : tous les groupes d'images des fiches en slide (classe .msl posee par pages.js) ---- */
+body[data-page=mobile] .psheet .msl{position:relative;display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;justify-content:flex-start !important;align-items:center;gap:18px !important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;columns:auto !important;column-count:auto !important;grid-template-columns:none !important;padding:10px 6px 14px !important;margin-left:0 !important;margin-right:0 !important}
+body[data-page=mobile] .psheet .msl::-webkit-scrollbar{display:none}
+body[data-page=mobile] .psheet .msl :is(.gal2,.gal3){display:contents !important}
+body[data-page=mobile] .psheet .msl>:not(.gal2):not(.gal3),body[data-page=mobile] .psheet .msl :is(.gal2,.gal3)>*{flex:0 0 100% !important;width:100% !important;max-width:100% !important;min-width:0;margin:0 !important;scroll-snap-align:center;scroll-snap-stop:always;column-span:none !important;grid-column:auto !important}
+body[data-page=mobile] .psheet .msl img.gph{max-height:560px;object-fit:contain}
+body[data-page=mobile] .psheet .mslc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}
+body[data-page=mobile] .psheet .mslc .gpdots{margin:0;flex-wrap:wrap;max-width:60%;gap:8px}
+body[data-page=mobile] .psheet .mslb.tarr{width:54px;height:54px;border:0;background:none;flex:none}

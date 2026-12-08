@@ -156,3 +156,79 @@
     pileT = null; x0 = null;
   }, { passive: true });
 })();
+
+/* Téléphone seulement : chaque groupe d'images des fiches devient un slide
+   (on glisse du doigt, ou flèches déchirées + petits points en dessous).
+   Les groupes imbriqués (.gal qui contient des .gal3) sont aplatis en CSS : chaque image = une slide. */
+(function () {
+  const SEL = '.psheet .gal, .psheet .gal2, .psheet .gal3, .psheet .gmob, .psheet .capg';
+  const PLAT = '.gal2,.gal3';
+  function fleche(d) {
+    return '<svg viewBox="0 0 50 50" aria-hidden="true"><g filter="url(#P2)"><rect x="6" y="8" width="38" height="34" rx="7" fill="#F5F0E7"></rect></g><path d="' + d + '" fill="none" stroke="#1C1B1A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+  }
+  const POINT = '<span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6 L12.4 3.4 L15.6 2.6 L16.4 6 L18.6 8.6 L17 11.4 L17.8 14.8 L14.4 15.6 L12 18.4 L9.2 16.8 L5.8 17.6 L4.8 14.2 L1.8 12 L3.6 9.2 L2.6 5.8 L6 4.8 Z"></path></svg></span>';
+  function slides(g) {
+    const r = [];
+    Array.prototype.forEach.call(g.children, function (c) {
+      if (c.matches(PLAT)) Array.prototype.push.apply(r, c.children); else r.push(c);
+    });
+    return r;
+  }
+  function pad(g) { return parseFloat(getComputedStyle(g).paddingLeft) || 0; }
+  function actuel(g) {
+    const it = slides(g), x = g.scrollLeft + pad(g);
+    let k = 0, best = Infinity;
+    it.forEach(function (e, i) { const d = Math.abs(e.offsetLeft - x); if (d < best) { best = d; k = i; } });
+    return k;
+  }
+  function points(g) {
+    const c = g.nextElementSibling;
+    if (!c || !c.classList.contains('mslc')) return;
+    const k = actuel(g);
+    c.querySelectorAll('.gpdots>span').forEach(function (d, i) { d.classList.toggle('on', i === k); });
+  }
+  function aller(g, k) {
+    const it = slides(g), n = it.length;
+    if (!n) return;
+    k = ((k % n) + n) % n;
+    g.scrollTo({ left: it[k].offsetLeft - pad(g), behavior: 'smooth' });
+  }
+  function preparer() {
+    if (document.body.getAttribute('data-page') !== 'mobile') return;
+    document.querySelectorAll(SEL).forEach(function (g) {
+      if (g.classList.contains('msl') || g.closest('.gpile, .gdessrow')) return;
+      if (g.parentElement && g.parentElement.closest('.msl')) return;
+      const n = slides(g).length;
+      if (n < 2) return;
+      g.classList.add('msl');
+      const vieux = g.nextElementSibling;
+      if (vieux && vieux.classList.contains('mslc')) vieux.remove();
+      const c = document.createElement('div');
+      c.className = 'mslc';
+      c.innerHTML = '<button type="button" class="plain tarr mslb msprev" aria-label="image précédente">' + fleche('M29 15 L19 25 L29 35') + '</button>' +
+        '<div class="gpdots" aria-hidden="true">' + new Array(n + 1).join(POINT) + '</div>' +
+        '<button type="button" class="plain tarr mslb msnext" aria-label="image suivante">' + fleche('M21 15 L31 25 L21 35') + '</button>';
+      c.querySelector('.gpdots>span').classList.add('on');
+      g.after(c);
+      let t = null;
+      g.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { points(g); }, 60); }, { passive: true });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.mslb, .mslc .gpdots>span') : null;
+    if (!b) return;
+    const c = b.closest('.mslc'), g = c && c.previousElementSibling;
+    if (!g || !g.classList.contains('msl')) return;
+    e.preventDefault();
+    if (b.classList.contains('msnext')) aller(g, actuel(g) + 1);
+    else if (b.classList.contains('msprev')) aller(g, actuel(g) - 1);
+    else aller(g, Array.prototype.indexOf.call(b.parentNode.children, b));
+  });
+  let attente = null;
+  function plusTard() { clearTimeout(attente); attente = setTimeout(preparer, 80); }
+  function demarrer() {
+    preparer();
+    new MutationObserver(plusTard).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
+})();

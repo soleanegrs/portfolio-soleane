@@ -3,3 +3,7 @@
 *.zip
 sauvegardes/
 CONTEXTE-SITE.md
+
+# Photos originales et privées (le site utilise les copies de docs/assets)
+Photos coloc/
+docs/photo portrait.jpeg

@@ -730,6 +730,7 @@ html,body,*{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 .nlev>div{padding:20px 18px;border:0 solid transparent;border-image:url("../assets/fiche-feuille.webp") 400 / 40px / 10px round;transform:rotate(var(--r,0deg))}
 .nlev b{display:block;margin-bottom:6px;font-family:'Freckle Face','Gochi Hand',cursive;font-weight:400;font-size:34px;color:#F47EB3}
 .nlev p{margin:0;font-family:'Gochi Hand',cursive;font-size:20px;line-height:1.3;color:#1C1B1A}
+.nlev p b.kw{display:inline;margin:0;font-family:inherit;font-size:inherit;font-weight:700;color:#1C1B1A}
 .ntags{display:flex;flex-wrap:wrap;gap:8px}
 .ntags i{font-style:normal;font-family:'Gochi Hand',cursive;font-size:20px;padding:4px 12px 5px;border-radius:20px;background:#FBF8F1;border:2px solid #1C1B1A}
 .nfeat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -864,6 +865,19 @@ html,body,*{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 /* pile de l'analyse Diesel : fond blanc comme les pages */
 .psheet .gpw .gmood>.gph{background:#fff}
 
+/* rendus 3D en pile (salon, ma chambre) : cadre au format des rendus 16/9 */
+.psheet .gp3d .gmood>.gph{aspect-ratio:16/9;object-fit:contain;background:#E9E6E1}
+
+/* dessins de La Grandette : pile (atelier) au format des dessins, dessin seul (chambre) centre */
+.psheet .gdess .gmood>.gph{aspect-ratio:1600/1111}
+/* atelier : croquis en pile a gauche, 3D du fauteuil a droite */
+.gdessrow{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:6px;align-items:center;margin-top:16px}
+.gdessrow>.gpile{margin:0;max-width:none;padding:0 70px 0 64px}
+.gdessrow>.gdess3d{margin:0 0 30px}
+.psheet .gdessrow>.gdess3d>.gph{aspect-ratio:auto;background:none}
+.psheet .g3dok.gdess1{display:flex;justify-content:center}
+.psheet .g3dok.gdess1>.gph{width:100%;max-width:720px;height:auto;background:#fff}
+
 /* fleches et points des piles : en papier dechire comme les fleches du carnet (plus de rond a bordure) */
 .gpb.tarr{width:66px;height:66px;border:0;border-radius:0;background:none;box-shadow:none;padding:0;opacity:.95;display:block;top:calc(50% - 46px)}
 .gpb.tarr:hover{opacity:1;transform:scale(1.14) rotate(-4deg)}
@@ -881,3 +895,11 @@ b.kw{font-weight:700}
 /* emplacements 3D sans image (La Grandette) : masques pour publier sans trous. Pour les remettre : supprimer ces 2 lignes */
 .psheet span.g3d,.psheet div.g3d{display:none !important}
 .psheet .gtag:has(+ .g3d){display:none !important}
+
+/* 3D ajoutees : l'etiquette « en 3D » reste visible devant une vraie image */
+.psheet .gtag + .g3dok{margin-top:12px}
+.psheet .g3dok + .gtag{margin-top:14px}
+
+/* une seule image 3D (atelier : le fauteuil) : centree, taille moyenne */
+.psheet .g3d1{display:flex;justify-content:center}
+.psheet .g3d1>.gph{width:min(100%,460px)}
