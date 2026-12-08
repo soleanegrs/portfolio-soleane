@@ -877,3 +877,7 @@ html,body,*{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 
 /* mots importants en gras dans les textes des fiches (**mot** dans app.js) */
 b.kw{font-weight:700}
+
+/* emplacements 3D sans image (La Grandette) : masques pour publier sans trous. Pour les remettre : supprimer ces 2 lignes */
+.psheet span.g3d,.psheet div.g3d{display:none !important}
+.psheet .gtag:has(+ .g3d){display:none !important}
