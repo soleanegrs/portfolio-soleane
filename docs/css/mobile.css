@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    Version téléphone (mobile.html) — dessinée pour 430 px de large
    (js/app.js met la page à l'échelle de la largeur de l'écran).
    Ce fichier n'est chargé QUE par mobile.html : le site ordinateur ne change pas.
@@ -191,3 +191,53 @@ body[data-page=mobile] .pop[style*="aspect-ratio: 1000 / 640"]{width:calc(100% -
 
 /* croix de fermeture toujours atteignable en haut à droite */
 body[data-page=mobile] .xstitch{right:12px !important;top:64px !important}
+
+/* fiche La Grandette sur téléphone : meubles en 2 colonnes */
+body[data-page=mobile] .psheet .gmob{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px !important}
+body[data-page=mobile] .psheet .gmob figcaption{font-size:15px;padding:3px 8px 5px}
+body[data-page=mobile] .psheet .gmob figcaption b{font-size:17px}
+body[data-page=mobile] .psheet .groomt{font-size:25px !important}body[data-page=mobile] .psheet [style*="flex: 1 1 520px"]{flex-basis:auto !important}body[data-page=mobile] .psheet .g3m img.gph:first-child{column-span:all}body[data-page=mobile] .psheet .nlev>.gprof{grid-template-columns:84px minmax(0,1fr);gap:12px}
+body[data-page=mobile] .psheet .gav{width:84px;height:94px}
+body[data-page=mobile] .psheet .gmoods{grid-template-columns:minmax(0,1fr);gap:26px}
+body[data-page=mobile] .psheet .g3d{min-height:180px;font-size:18px}
+body[data-page=mobile] .psheet .galA .tmbA{width:60% !important}
+/* cartes projets sur telephone : bord dechire net (papier) au lieu du filtre qui faisait des bords baveux */
+body[data-page=mobile] .mcard .hcard .hov>span:first-child>svg:first-child{display:none}
+body[data-page=mobile] .mcard .hcard .hov>span:first-child{box-sizing:border-box;border:0 solid transparent;border-image:url("../assets/fiche-feuille.webp") 400 fill / 34px / 8px round;filter:drop-shadow(2px 6px 8px rgba(0,0,0,.18))}
+
+body[data-page=mobile] .psheet .gmoods{grid-template-columns:minmax(0,1fr)}
+body[data-page=mobile] .psheet .gmood.gmoodC{grid-column:auto;width:auto;justify-self:stretch}
+body[data-page=mobile] .psheet .gpile{padding:0 0 4px}
+body[data-page=mobile] .psheet .gpile .gmood[data-p="1"]{transform:translate(14px,-12px) rotate(3.5deg) scale(.95)}
+body[data-page=mobile] .psheet .gpile .gmood[data-p="2"]{transform:translate(-14px,-18px) rotate(-4deg) scale(.92)}
+body[data-page=mobile] .psheet .gpb{top:auto;bottom:-14px;width:48px;height:48px;font-size:26px}
+body[data-page=mobile] .psheet .gpprev{left:calc(50% - 110px)}
+body[data-page=mobile] .psheet .gpnext{right:calc(50% - 110px)}
+body[data-page=mobile] .psheet .gpdots{margin-top:30px}
+
+/* carnet de croquis sur telephone : les deux pages l'une SOUS l'autre, en pleine largeur (cote a cote elles faisaient
+   180 px de large et le texte debordait). La fenetre defile ; la couverture et la feuille qui tourne (animations
+   pensees pour 2 pages cote a cote) sont masquees. */
+body[data-page=mobile] .bgclose:has(.bkpage){justify-content:flex-start !important;overflow-y:auto !important;padding:64px 0 34px;box-sizing:border-box}
+body[data-page=mobile] .bgclose:has(.bkpage) .xstitch{position:sticky !important;align-self:flex-end;top:64px !important;right:auto !important;margin:0 8px 6px 0;flex:none;z-index:9}
+body[data-page=mobile] .pop:has(>.bkpage){width:calc(100% - 28px) !important;aspect-ratio:auto !important;perspective:none !important;display:flex;flex-direction:column;flex:none;transform:none !important}
+body[data-page=mobile] .pop>.bkpage{position:relative !important;left:auto !important;top:auto !important;width:100% !important;height:auto !important;aspect-ratio:5/6}
+body[data-page=mobile] .pop>.bkL{box-shadow:0 -4px 16px rgba(0,0,0,.25) !important}
+body[data-page=mobile] .pop>.bkR{box-shadow:0 10px 22px rgba(0,0,0,.3) !important}
+body[data-page=mobile] .pop>.bkL>div{border-radius:10px 10px 0 0 !important;background-image:linear-gradient(180deg,rgba(0,0,0,0) 90%,rgba(0,0,0,.1)),radial-gradient(rgba(28,27,26,.18) 1.2px,transparent 1.4px) !important}
+body[data-page=mobile] .pop>.bkR>div{border-radius:0 0 10px 10px !important;background-image:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,0) 10%),radial-gradient(rgba(28,27,26,.18) 1.2px,transparent 1.4px) !important}
+body[data-page=mobile] .pop>.bkpage h3{font-size:28px !important}
+body[data-page=mobile] .pop>.bkpage p{font-size:19px !important}
+body[data-page=mobile] .pop .leaf,body[data-page=mobile] .pop:has(>.bkpage) .cover{display:none !important}
+body[data-page=mobile] .pop .lpage{opacity:1 !important}
+body[data-page=mobile] .pop .btoc{gap:14px;padding-top:10px}
+body[data-page=mobile] .pop .btocttl{font-size:44px;margin-bottom:8px}
+body[data-page=mobile] .pop .btocit{font-size:25px;gap:8px}
+body[data-page=mobile] .pop .btocn{font-size:18px;white-space:nowrap}
+body[data-page=mobile] .pop .bkL::after,body[data-page=mobile] .pop .bkR::after{display:none}
+body[data-page=mobile] .pop>.bkpage{aspect-ratio:4/5}
+/* l'interieur rouge de la couverture (page sans contenu) : inutile sur telephone, le sommaire passe en premier */
+body[data-page=mobile] .pop>.bkL:not(:has(h3,.btoc)){display:none}
+body[data-page=mobile] .pop>.bkL:not(:has(h3,.btoc))+.bkR>div{border-radius:10px !important}
+body[data-page=mobile] .bgclose:has(.bkpage){background:rgba(28,27,26,.72) !important}
+body[data-page=mobile] .psheet .gpb.tarr{width:56px;height:56px;top:auto;bottom:-18px}

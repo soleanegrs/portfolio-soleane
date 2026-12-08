@@ -19,6 +19,11 @@
     return str.replace(HOLE, function (_, p) { var v = lookup(p, ctx); return v == null ? '' : String(v); });
   }
 
+  function richText(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\*\*([^*]+?)\*\*/g, '<b class="kw">$1</b>');
+  }
+
   // Build live DOM from a template node; returns {nodes, update}
   function build(tnode, ctx, parent, before) {
     var bindings = [];
@@ -50,6 +55,12 @@
             el.addEventListener(EVENTS[lname], function (e) { var fn = lookup(m[1], holder.c); if (typeof fn === 'function') fn(e); }, lname === 'onwheel' ? { passive: true } : false);
             return;
           }
+          // sc-html="{{texte}}" : affiche le texte, avec les **mots importants** en gras (le reste est échappé)
+          if (lname === 'sc-html') {
+            var lastH;
+            bindings.push(function (c) { var v = interp(val, c); if (v !== lastH) { el.innerHTML = richText(v); lastH = v; } });
+            return;
+          }
           if (lname === 'ref') {
             var mr = ONE.exec(val), lastFn = null;
             if (mr) bindings.push(function (c) { var fn = lookup(mr[1], c); if (typeof fn === 'function' && fn !== lastFn) { lastFn = fn; fn(el); } });
@@ -64,7 +75,8 @@
         })(t.attributes[i]);
       }
       into.insertBefore(el, ref);
-      var kids = (t.content && t.localName === 'template') ? t.content.childNodes : t.childNodes;
+      if (t.hasAttribute && t.hasAttribute('sc-html')) return;
+      var kids =(t.content && t.localName === 'template') ? t.content.childNodes : t.childNodes;
       for (var k = 0; k < kids.length; k++) walk(kids[k], el, null);
     }
     function scIf(t, into, ref) {

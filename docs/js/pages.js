@@ -109,3 +109,50 @@
     });
   });
 })();
+
+/* carnet sur téléphone (pages l'une sous l'autre) : quand on tourne la page, on remonte en haut de la nouvelle double page */
+(function () {
+  document.addEventListener('click', function (e) {
+    if (document.body.getAttribute('data-page') !== 'mobile') return;
+    const t = e.target && e.target.closest ? e.target : null;
+    const bg = t && t.closest('.bgclose');
+    if (!bg || !bg.querySelector('.bkpage') || t.closest('.xstitch') || t.closest('img')) return;
+    if (!t.closest('button, .bkpage')) return;
+    setTimeout(function () { bg.scrollTo({ top: 0, behavior: 'smooth' }); }, 60);
+  });
+})();
+
+/* moodboards en pile (fiche La Grandette) : flèches, petits points, ou glisser du doigt */
+(function () {
+  function montrer(pile, k) {
+    const figs = Array.prototype.slice.call(pile.querySelectorAll('.gpst>.gmood')), n = figs.length;
+    if (!n) return;
+    k = ((k % n) + n) % n;
+    figs.forEach(function (f, i) { f.setAttribute('data-p', String((i - k + n) % n)); });
+    pile.querySelectorAll('.gpdots>span').forEach(function (d, i) { d.classList.toggle('on', i === k); });
+  }
+  function actuel(pile) {
+    const figs = Array.prototype.slice.call(pile.querySelectorAll('.gpst>.gmood'));
+    return Math.max(0, figs.findIndex(function (f) { return f.getAttribute('data-p') === '0'; }));
+  }
+  document.addEventListener('click', function (e) {
+    const b = e.target && e.target.closest ? e.target.closest('.gpb, .gpdots>span') : null;
+    const pile = b && b.closest('.gpile');
+    if (!pile) return;
+    e.preventDefault();
+    if (b.classList.contains('gpnext')) montrer(pile, actuel(pile) + 1);
+    else if (b.classList.contains('gpprev')) montrer(pile, actuel(pile) - 1);
+    else montrer(pile, Array.prototype.indexOf.call(b.parentNode.children, b));
+  });
+  let x0 = null, pileT = null;
+  document.addEventListener('touchstart', function (e) {
+    pileT = e.target && e.target.closest ? e.target.closest('.gpile') : null;
+    x0 = pileT ? e.touches[0].clientX : null;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (!pileT || x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) montrer(pileT, actuel(pileT) + (dx < 0 ? 1 : -1));
+    pileT = null; x0 = null;
+  }, { passive: true });
+})();

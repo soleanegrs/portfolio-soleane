@@ -1,4 +1,4 @@
-/* Styles du portfolio, partagés par les 3 pages */
+﻿/* Styles du portfolio, partagés par les 3 pages */
 body{margin:0}
 a{color:#1C1B1A}a:hover{color:#FF5B4D}
 .plain{all:unset;cursor:pointer;display:block;box-sizing:border-box}
@@ -794,3 +794,86 @@ html,body,*{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
 .cover.opened::after{opacity:0;transition:opacity .25s ease .85s}
 /* curiosites : les noms des objets ne sont plus ecrits sur l'etagere, c'est l'avatar qui les dit dans sa bulle */
 .curio .cname{display:none !important}
+
+/* fiche La Grandette : petits meubles « étiquetés », sous-titres des pièces */
+.groom{display:flex;flex-direction:column;gap:14px}
+.groomt{margin:14px 0 0;font-family:'Gochi Hand',cursive;font-size:30px;line-height:1.15;color:var(--pc,#F47EB3);-webkit-text-stroke:.4px #1C1B1A}
+.gsub{display:block;margin:12px 0 2px;font-family:'Lilita One',cursive;font-size:20px;color:#1C1B1A}
+.nlev .gsub+p{margin-top:0}
+.gmob{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,220px));justify-content:center;gap:26px;margin:4px 0 10px}
+.gmob figure{margin:0;display:flex;flex-direction:column;align-items:center;transform:rotate(var(--r,-1.2deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.gmob figure:nth-child(2n){--r:1.4deg}
+.gmob figure:nth-child(3n){--r:-.5deg}
+.gmob figure:hover{transform:rotate(0) scale(1.05);z-index:3}
+.gmob .gph{aspect-ratio:1/1;object-fit:contain;transform:none !important}
+.gmob figcaption{position:relative;z-index:2;margin-top:-14px;max-width:94%;padding:4px 12px 6px;background:#FBF8F1;border:2px solid #1C1B1A;border-radius:14px;box-shadow:2px 3px 0 var(--pc,#F47EB3);text-align:center;font-family:'Gochi Hand',cursive;font-size:17px;line-height:1.15;color:#1C1B1A}
+.gmob figcaption b{display:block;font-family:'Lilita One',cursive;font-weight:400;font-size:20px}
+.gmob figcaption i{font-style:normal;color:#B0386F}
+/* fiches projets : jamais une photo (inclinée, décalée ou agrandie au survol) sur un texte → marge de sécurité entre un texte et les photos qui le suivent (hors timbres) */
+.psheet :is(p,h3,.moodkw,.nlev,.npers,.ntags,.nstats,.nsteps,.nfeat,div:has(>h3)) + :is(.gal,.gal2,.gal3,.colv,.capg,img.gph,.gmob,.galtmb){margin-top:16px}
+.psheet .gmob{margin-top:22px}
+.psheet p,.psheet h3{position:relative;z-index:3}
+/* La Grandette : avatars en papier découpé à côté des profils, moodboards, emplacements 3D, arrosoir en timbre */
+.nlev>.gprof{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;align-items:start}
+.gav{display:block;width:128px;height:143px;margin-top:4px;transform:rotate(-5deg);filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(2px 5px 5px rgba(0,0,0,.22))}
+.gprof:nth-child(2n) .gav{transform:rotate(5deg)}
+.gav svg{display:block;width:100%;height:100%;overflow:visible}
+.gmoods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start;margin-top:10px}
+.gmood{margin:0;display:flex;flex-direction:column;align-items:center;transform:rotate(var(--r,0deg))}
+.gmood .gph,.gmood .g3d{width:100%}
+.gmood figcaption{position:relative;z-index:2;margin-top:-14px;padding:4px 14px 6px;background:#FBF8F1;border:2px solid #1C1B1A;border-radius:14px;box-shadow:2px 3px 0 var(--pc,#F47EB3);font-family:'Gochi Hand',cursive;font-size:20px;color:#1C1B1A}
+.g3d{display:flex;align-items:center;justify-content:center;min-height:300px;box-sizing:border-box;padding:12px;border:3px dashed rgba(28,27,26,.45);border-radius:10px;background:rgba(255,253,248,.75);font-family:'Gochi Hand',cursive;font-size:22px;color:#6b655d;text-align:center}
+.gmood .g3d{aspect-ratio:1200/966;min-height:0}
+.gtag{align-self:flex-start;margin-top:6px;padding:2px 12px 4px;background:var(--pc,#F47EB3);border:2px solid #1C1B1A;border-radius:20px;font-family:'Lilita One',cursive;font-size:17px;letter-spacing:.5px;color:#FBF8F1;transform:rotate(-1.5deg)}
+.galA{padding-right:0}
+.tmb.tmbA{width:190px;right:-34px;top:34%}
+.psheet .gtag + :is(.gal,.gal2,.gal3,.galtmb,.g3d){margin-top:12px}
+.psheet .g3d + .gtag{margin-top:14px}
+
+/* moodboard commun : sous les deux autres, centre, sur toute la largeur */
+.gmood.gmoodC{grid-column:1/-1;justify-self:center;width:min(100%,620px)}
+
+/* moodboards homogenes : 3 cadres identiques cote a cote, meme format, meme fond gris clair */
+.gmoods{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.gmood.gmoodC{grid-column:auto;justify-self:stretch;width:auto}
+.psheet .gmood>.gph{aspect-ratio:4/3;object-fit:contain;background:#F2F2F2;height:auto}
+
+/* moodboards plus gros : 2 par ligne, le commun centre dessous a la meme taille */
+.gmoods{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 44px}
+.gmood.gmoodC{grid-column:1/-1;justify-self:center;width:calc((100% - 44px)/2)}
+
+/* moodboards en pile : un gros devant, les autres derriere, fleches pour passer de l'un a l'autre */
+.gpile{position:relative;max-width:860px;margin:16px auto 0;padding:0 78px}
+.gpst{display:grid;padding:26px 0 8px}
+.gpile .gmood{grid-area:1/1;transition:transform .5s cubic-bezier(.3,1.3,.5,1),filter .3s}
+.gpile .gmood>.gph{transform:none !important}
+.gpile .gmood[data-p="0"]{z-index:3;transform:rotate(-1deg)}
+.gpile .gmood[data-p="1"]{z-index:2;transform:translate(46px,-18px) rotate(4deg) scale(.95);pointer-events:none;filter:brightness(.93)}
+.gpile .gmood[data-p="2"]{z-index:1;transform:translate(-44px,-24px) rotate(-5deg) scale(.92);pointer-events:none;filter:brightness(.88)}
+.gpile .gmood:not([data-p="0"]) figcaption{opacity:0}
+.gpile .gmood figcaption{transition:opacity .3s;font-size:22px}
+.gpb{position:absolute;top:calc(50% - 40px);z-index:4;width:58px;height:58px;border-radius:50%;background:#FBF8F1;border:2.5px solid #1C1B1A;box-shadow:3px 4px 0 #F47EB3;font:400 30px/1 'Gochi Hand',cursive;color:#1C1B1A;cursor:pointer;display:grid;place-items:center;padding:0 0 4px;transition:transform .2s}
+.gpb:hover{transform:scale(1.1) rotate(-6deg)}
+.gpb:active{transform:scale(.95)}
+.gpprev{left:0}.gpnext{right:0}
+.gpdots{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.gpdots span{width:12px;height:12px;border-radius:50%;border:2px solid #1C1B1A;background:#FBF8F1;cursor:pointer;transition:background .2s,transform .2s}
+.gpdots span.on{background:#F47EB3;transform:scale(1.2)}
+.gpile .gmood[data-p="1"]{transform:translate(64px,-16px) rotate(5deg) scale(.94)}.gpile .gmood[data-p="2"]{transform:translate(-62px,-22px) rotate(-6deg) scale(.92)}
+
+/* pile de l'analyse Diesel : fond blanc comme les pages */
+.psheet .gpw .gmood>.gph{background:#fff}
+
+/* fleches et points des piles : en papier dechire comme les fleches du carnet (plus de rond a bordure) */
+.gpb.tarr{width:66px;height:66px;border:0;border-radius:0;background:none;box-shadow:none;padding:0;opacity:.95;display:block;top:calc(50% - 46px)}
+.gpb.tarr:hover{opacity:1;transform:scale(1.14) rotate(-4deg)}
+.gpdots span{width:18px;height:18px;border:0;border-radius:0;background:none;display:block}
+.gpdots span svg{display:block;width:100%;height:100%;overflow:visible;fill:#F5F0E7;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.3))}
+.gpdots span.on{background:none;transform:scale(1.25)}
+.gpdots span.on svg{fill:#F47EB3}
+
+/* peniche : photo de debut recadree en haut et en bas (meme largeur, moins haute) ; en grand, la photo reste entiere */
+.psheet img.gph.pnhero{aspect-ratio:2.15/1;object-fit:cover;object-position:50% 54%}
+
+/* mots importants en gras dans les textes des fiches (**mot** dans app.js) */
+b.kw{font-weight:700}
