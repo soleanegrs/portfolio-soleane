@@ -88,7 +88,11 @@ class Component extends DCLogic {
           e.stopPropagation();
           // dans une pellicule, on garde toute la bande pour pouvoir passer d'une photo à l'autre
           // photos regroupées (data-grp) : on passe de l'une à l'autre avec les flèches, sans sortir de la catégorie
-          const grp = im.dataset.grp ? Array.prototype.slice.call(document.querySelectorAll('img.gph[data-grp="' + im.dataset.grp + '"]')) : im.classList.contains('fimg') ? Array.prototype.slice.call(document.querySelectorAll('img.fimg')) : (im.classList.contains('mimg') ? Array.prototype.slice.call(document.querySelectorAll('img.mimg')) : [im]);
+          // dans une fiche projet : la catégorie = le bloc d'images où se trouve la photo (ex. « en 3D », « les rendus IA »),
+          // on ne passe jamais d'un bloc à l'autre, et après la dernière photo la flèche referme la visionneuse
+          const fiche = im.closest('.psheet') ? this.lbCategorie(im) : null;
+          const grp = fiche ? fiche : im.dataset.grp ? Array.prototype.slice.call(document.querySelectorAll('img.gph[data-grp="' + im.dataset.grp + '"]')) : im.classList.contains('fimg') ? Array.prototype.slice.call(document.querySelectorAll('img.fimg')) : (im.classList.contains('mimg') ? Array.prototype.slice.call(document.querySelectorAll('img.mimg')) : [im]);
+          this.lbFin = !!fiche;
           this.lbList = grp.map((g) => ({ src: g.currentSrc || g.src, alt: g.alt || '' }));
           this.lbIdx = Math.max(0, grp.indexOf(im));
           this.setState({ lb: im.currentSrc || im.src, lbAlt: im.alt || '', lbMany: this.lbList.length > 1 });
@@ -99,10 +103,7 @@ class Component extends DCLogic {
         if (e.key === 'Escape') { if (s0.vlb) this.setState({ vlb: null }); else if (s0.lb) this.setState({ lb: null }); else if (s0.cab) this.setState({ cab: s0.cab === 'film' ? 'rolls' : null }); else if (s0.book) this.closeBookAnim(); else if (s0.open) this.setState({ open: null }); else if (s0.menu) this.setState({ menu: false }); return; }
         if (s0.lb && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && this.lbList && this.lbList.length > 1) {
           e.preventDefault(); e.stopPropagation();
-          const n = this.lbList.length;
-          this.lbIdx = (this.lbIdx + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
-          const it = this.lbList[this.lbIdx];
-          this.setState({ lb: it.src, lbAlt: it.alt });
+          this.lbStep(e.key === 'ArrowRight' ? 1 : -1);
         }
       }, true);
     }
@@ -279,8 +280,28 @@ class Component extends DCLogic {
   lbStep(d) {
     const L = this.lbList || [];
     if (L.length < 2) return;
-    this.lbIdx = ((this.lbIdx || 0) + d + L.length) % L.length;
+    const k = (this.lbIdx || 0) + d;
+    // photos d'un projet : au bout de la catégorie (après la dernière, ou avant la première), on referme
+    if (this.lbFin && (k < 0 || k >= L.length)) { this.setState({ lb: null }); return; }
+    this.lbIdx = (k + L.length) % L.length;
     this.setState({ lb: L[this.lbIdx].src, lbAlt: L[this.lbIdx].alt });
+  }
+  /* Catégorie d'une photo de fiche : le bloc d'images qui la contient (pile, galerie, slide…),
+     plus les blocs d'images collés juste à côté (sans titre ni tag entre eux). */
+  lbCategorie(im) {
+    const GAL = '.gpile, .gdessrow, .gal, .gal2, .gal3, .gmob, .capg, .g3dok, .gmoods, .msl';
+    const SAUT = '.mslc';
+    let bloc = im.closest(GAL);
+    if (!bloc) return [im];
+    for (let p = bloc.parentElement; p && p.matches && p.matches(GAL); p = p.parentElement) bloc = p;
+    const blocs = [bloc];
+    for (let s = bloc.previousElementSibling; s && (s.matches(SAUT) || s.matches(GAL)); s = s.previousElementSibling) if (s.matches(GAL)) blocs.unshift(s);
+    for (let s = bloc.nextElementSibling; s && (s.matches(SAUT) || s.matches(GAL)); s = s.nextElementSibling) if (s.matches(GAL)) blocs.push(s);
+    const L = [];
+    const grp = im.dataset.grp || '';
+    // même famille seulement (ex. les fiches « meubles » collées aux rendus IA restent à part)
+    blocs.forEach((b) => b.querySelectorAll('img.gph').forEach((g) => { if (L.indexOf(g) < 0 && (g.dataset.grp || '') === grp) L.push(g); }));
+    return L.length ? L : [im];
   }
   /* ---------- Se souvenir de la page (retour depuis Instagram) ---------- */
   secTops() { return [0, this.bd ? this.bd.offsetTop : 1, this.cn ? this.cn.offsetTop : Infinity, this.ab ? this.ab.offsetTop : Infinity]; }   // sections absentes de la page (curiosités, à propos sont sur d'autres pages) : jamais « atteintes »
